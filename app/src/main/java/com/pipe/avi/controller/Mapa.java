@@ -21,7 +21,10 @@ public class Mapa extends AppCompatActivity {
     private final Map<Integer, float[]> puntos = new HashMap<>();
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
-    private int aspiranteId; // 🔹 guardamos el id del usuario
+    private int aspiranteId;
+
+    // 🔹 programas recomendados que vienen desde Resultados
+    private ArrayList<String> programasRecomendados;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,15 +33,19 @@ public class Mapa extends AppCompatActivity {
 
         mapView = findViewById(R.id.mapView);
 
-        // 🔹 obtener el id enviado desde la Activity anterior
+        // 🔹 obtener el id del usuario
         aspiranteId = getIntent().getIntExtra("aspiranteId", 0);
+
+        // 🔹 obtener programas recomendados
+        programasRecomendados =
+                getIntent().getStringArrayListExtra("programas");
 
         executorService.execute(() -> {
             initPuntos();
             runOnUiThread(this::configurarMapa);
         });
 
-        // 🏠 BOTÓN HOME → ir al Principal
+        // 🏠 BOTÓN HOME
         findViewById(R.id.btnhome).setOnClickListener(v -> {
             Intent intent = new Intent(Mapa.this, Principal.class);
             intent.putExtra("aspiranteId", aspiranteId);
@@ -46,7 +53,7 @@ public class Mapa extends AppCompatActivity {
             finish();
         });
 
-        // 👤 BOTÓN USUARIO → ir al perfil
+        // 👤 BOTÓN USUARIO
         findViewById(R.id.btnusuario).setOnClickListener(v -> {
             Intent intent = new Intent(Mapa.this, User.class);
             intent.putExtra("aspiranteId", aspiranteId);
@@ -60,14 +67,24 @@ public class Mapa extends AppCompatActivity {
             intent.putExtra("aspiranteId", aspiranteId);
             startActivity(intent);
         });
+
+        // ⭐ BOTÓN PARA IR AL RANKING
+        findViewById(R.id.btnRanking).setOnClickListener(v -> {
+
+            Intent intent = new Intent(Mapa.this, RankingProgramas.class);
+
+            intent.putStringArrayListExtra("programas", programasRecomendados);
+
+            intent.putExtra("aspiranteId", aspiranteId);
+
+            startActivity(intent);
+
+        });
     }
 
     private void configurarMapa() {
 
         mapView.setImage(ImageSource.resource(R.drawable.mapaimagen));
-
-        ArrayList<String> programasRecomendados =
-                getIntent().getStringArrayListExtra("programas");
 
         mapView.setOnImageEventListener(
                 new SubsamplingScaleImageView.DefaultOnImageEventListener() {
@@ -157,7 +174,6 @@ public class Mapa extends AppCompatActivity {
         puntos.put(18, new float[]{14.3f, 37.5f});
         puntos.put(19, new float[]{15.9f, 38.4f});
         puntos.put(20, new float[]{18.2f, 40.8f});
-        // ... (tu lista de puntos sigue igual)
         puntos.put(122, new float[]{33.1f, 29.6f});
     }
 

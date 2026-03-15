@@ -18,8 +18,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- TEXTO DEL GATO (CHATBOT) -->
-
     <TextView
         android:id="@+id/txtBurbuja"
         android:layout_width="140dp"
@@ -61,21 +59,34 @@
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:overScrollMode="never">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- TITULO -->
+
                 <TextView
                     android:id="@+id/txtTitulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Resultados del Test"
-                    android:textColor="#5A5A7A"
+                    android:text="Programas recomendados para ti"
+                    android:textColor="#2C2C54"
                     android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
+
+                <!-- SEPARADOR -->
+
+                <View
+                    android:layout_width="60dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="6dp"
+                    android:background="#4A6CF7"/>
+
+                <!-- PUNTAJES -->
 
                 <TextView
                     android:id="@+id/txtPuntajes"
@@ -84,24 +95,28 @@
                     android:layout_marginTop="16dp"
                     android:text="Cargando puntajes..."
                     android:textColor="#5A5A7A"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"/>
+
+                <!-- TITULO RECOMENDACIONES -->
 
                 <TextView
                     android:id="@+id/txtRecomendacionesTitulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="Recomendaciones:"
-                    android:textColor="#5A5A7A"
+                    android:text="Opciones de estudio sugeridas"
+                    android:textColor="#2C2C54"
                     android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
+
+                <!-- CONTENEDOR DE TARJETAS -->
 
                 <LinearLayout
                     android:id="@+id/layoutRecomendaciones"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="vertical" />
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"/>
 
             </LinearLayout>
 
@@ -114,8 +129,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:text="Ver en el Mapa"
-        android:backgroundTint="#2196F3"
+        android:text="Ver instituciones en el mapa"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:backgroundTint="#4A6CF7"
         android:textColor="#FFFFFF"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/bottom_nav_container"
@@ -169,3 +186,4 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

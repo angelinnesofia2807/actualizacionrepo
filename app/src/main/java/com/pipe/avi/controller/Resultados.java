@@ -1,5 +1,6 @@
 package com.pipe.avi.controller;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -19,6 +20,7 @@ import com.pipe.avi.R;
 import com.pipe.avi.model.ResultResponse;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Resultados extends AppCompatActivity {
 
@@ -36,6 +38,7 @@ public class Resultados extends AppCompatActivity {
     Animation slideUp;
     Animation zoomIn;
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -92,8 +95,8 @@ public class Resultados extends AppCompatActivity {
 
         txtPuntajes.setText(
                 "Realista: "+reporte.getPuntajeR()+"\n"+
-                        "Invertigador: "+reporte.getPuntajeI()+"\n"+
-                        "Artistico: "+reporte.getPuntajeA()+"\n"+
+                        "Investigador: "+reporte.getPuntajeI()+"\n"+
+                        "Artístico: "+reporte.getPuntajeA()+"\n"+
                         "Social: "+reporte.getPuntajeS()+"\n"+
                         "Emprendedor: "+reporte.getPuntajeE()+"\n"+
                         "Convencional: "+reporte.getPuntajeC()
@@ -110,10 +113,16 @@ public class Resultados extends AppCompatActivity {
 
                 mostrarMensajeGato("Según tu perfil te recomendamos:");
 
+                List<ResultResponse.Recommendation> recomendaciones =
+                        result.getResultadoIA().getRecommendations();
+
+                int limite = Math.min(3, recomendaciones.size()); // SOLO 3 RESULTADOS
+
                 int delay = 0;
 
-                for(ResultResponse.Recommendation rec :
-                        result.getResultadoIA().getRecommendations()){
+                for(int i = 0; i < limite; i++){
+
+                    ResultResponse.Recommendation rec = recomendaciones.get(i);
 
                     programNames.add(rec.getName());
 
@@ -121,7 +130,6 @@ public class Resultados extends AppCompatActivity {
 
                         agregarTarjetaInteractiva(
                                 rec.getName(),
-                                "Programa recomendado",
                                 rec.getReason()
                         );
 
@@ -137,7 +145,7 @@ public class Resultados extends AppCompatActivity {
         btnVerMapa.startAnimation(slideUp);
     }
 
-    private void agregarTarjetaInteractiva(String nombre, String nivel, String desc){
+    private void agregarTarjetaInteractiva(String nombre, String desc){
 
         View view = LayoutInflater.from(this)
                 .inflate(R.layout.item_recomendacion, layoutRecomendaciones,false);
@@ -148,7 +156,20 @@ public class Resultados extends AppCompatActivity {
         RatingBar ratingBar = view.findViewById(R.id.ratingPrograma);
 
         txtNombre.setText(nombre);
+
+        String nivel;
+
+        String nombreLower = nombre.toLowerCase();
+
+        if(nombreLower.contains("tecnico") || nombreLower.contains("técnico")){
+            nivel = "Nivel: Técnico";
+        }else{
+            nivel = "Nivel: Tecnólogo";
+        }
+
         txtNivel.setText(nivel);
+
+        // descripción del programa
         txtDesc.setText(desc);
 
         view.startAnimation(zoomIn);
