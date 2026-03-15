@@ -20,6 +20,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AVI">
         <activity
+            android:name=".activity_info_programas"
+            android:exported="false" />
+        <activity
             android:name=".controller.RankingProgramas"
             android:exported="false" />
         <activity

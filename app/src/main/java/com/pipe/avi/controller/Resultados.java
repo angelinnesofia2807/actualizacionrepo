@@ -10,7 +10,6 @@ import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -64,9 +63,10 @@ public class Resultados extends AppCompatActivity {
         btnusuario.setOnClickListener(v ->
                 startActivity(new Intent(Resultados.this, User.class)));
 
+        // AHORA EL BOTÓN VA A INFORMACIÓN
         btnVerMapa.setOnClickListener(v -> {
 
-            Intent intent = new Intent(Resultados.this, Mapa.class);
+            Intent intent = new Intent(Resultados.this, InfoProgramas.class);
             intent.putStringArrayListExtra("programas", programNames);
             startActivity(intent);
 
@@ -116,7 +116,7 @@ public class Resultados extends AppCompatActivity {
                 List<ResultResponse.Recommendation> recomendaciones =
                         result.getResultadoIA().getRecommendations();
 
-                int limite = Math.min(3, recomendaciones.size()); // SOLO 3 RESULTADOS
+                int limite = Math.min(3, recomendaciones.size());
 
                 int delay = 0;
 
@@ -128,9 +128,8 @@ public class Resultados extends AppCompatActivity {
 
                     new android.os.Handler().postDelayed(() -> {
 
-                        agregarTarjetaInteractiva(
-                                rec.getName(),
-                                rec.getReason()
+                        agregarTarjetaPrograma(
+                                rec.getName()
                         );
 
                     }, delay);
@@ -145,15 +144,13 @@ public class Resultados extends AppCompatActivity {
         btnVerMapa.startAnimation(slideUp);
     }
 
-    private void agregarTarjetaInteractiva(String nombre, String desc){
+    private void agregarTarjetaPrograma(String nombre){
 
         View view = LayoutInflater.from(this)
                 .inflate(R.layout.item_recomendacion, layoutRecomendaciones,false);
 
         TextView txtNombre = view.findViewById(R.id.txtNombre);
         TextView txtNivel = view.findViewById(R.id.txtNivel);
-        TextView txtDesc = view.findViewById(R.id.txtDesc);
-        RatingBar ratingBar = view.findViewById(R.id.ratingPrograma);
 
         txtNombre.setText(nombre);
 
@@ -169,20 +166,7 @@ public class Resultados extends AppCompatActivity {
 
         txtNivel.setText(nivel);
 
-        // descripción del programa
-        txtDesc.setText(desc);
-
         view.startAnimation(zoomIn);
-
-        ratingBar.setOnRatingBarChangeListener((ratingBar1, rating, fromUser) -> {
-
-            if(fromUser){
-
-                Toast.makeText(Resultados.this,
-                        "Calificaste "+nombre+" con "+rating+" estrellas",
-                        Toast.LENGTH_SHORT).show();
-            }
-        });
 
         layoutRecomendaciones.addView(view);
     }
